@@ -33,3 +33,6 @@ build/
 .idea/
 .DS_Store
 *.swp
+
+# Dossier de remise (tools/make_submission.sh)
+F1-RL-Lab_remise.zip

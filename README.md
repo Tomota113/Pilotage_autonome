@@ -49,6 +49,7 @@ npm --prefix app test  # parties pures de l'application
 | Figures | `python -m tools.plots` (PNG dans `results/figures/`) |
 | Serveur + application (développement) | `tools/start_app.sh` puis http://localhost:5173 (Ctrl+C arrête les deux) |
 | Application compilée, une seule adresse | `npm --prefix app run build` (une fois) puis `.venv/bin/uvicorn server.app:app --port 8000` et http://localhost:8000 |
+| Dossier de remise (zip) | `tools/make_submission.sh` → `F1-RL-Lab_remise.zip` (code, application compilée, résultats, checkpoints évalués, replays des circuits F1 ; ≈ 81 Mo) |
 
 Sans serveur, l'application affiche des données factices `fixture_*.json`,
 signalées « FIXTURE » à l'écran : elles ne doivent jamais servir en démonstration.

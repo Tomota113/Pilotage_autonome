@@ -106,3 +106,63 @@ https://github.com/TUMFTM/racetrack-database), sous licence LGPL-3.0 : voir
 - `docs/EXPLICATIONS.md` : ce qui a été fait à chaque mission, et pourquoi.
 - `CLAUDE.md` : arborescence, modèle physique, règles du projet.
 - `experiments/JOURNAL.md` : journal des expériences (chaque run réel, avec son `run_id`).
+- `docs/TESTS.md` : les tests et les cas limites qu'ils couvrent.
+- `docs/EXPLORATION.md` : exploration et exploitation, algorithme par algorithme, avec les vraies valeurs.
+- `docs/rapport_sources.md` : où trouver chaque information demandée par le barème.
+
+## Références
+
+Ouvrage de référence
+
+- Sutton, R. S. et Barto, A. G. (2018). *Reinforcement Learning: An Introduction*, 2e édition.
+  MIT Press. ISBN 978-0-262-03924-6. http://incompleteideas.net/book/the-book-2nd.html
+
+Articles d'origine des algorithmes utilisés
+
+- Q-Learning : Watkins, C. J. C. H. et Dayan, P. (1992). Q-learning. *Machine Learning*, 8,
+  279–292. https://doi.org/10.1007/BF00992698
+- SARSA : Rummery, G. A. et Niranjan, M. (1994). *On-line Q-learning using connectionist systems*.
+  Rapport technique CUED/F-INFENG/TR 166, Université de Cambridge.
+- DQN : Mnih, V., Kavukcuoglu, K., Silver, D., Rusu, A. A., Veness, J., Bellemare, M. G., Graves, A.,
+  Riedmiller, M., Fidjeland, A. K., Ostrovski, G., Petersen, S., Beattie, C., Sadik, A.,
+  Antonoglou, I., King, H., Kumaran, D., Wierstra, D., Legg, S. et Hassabis, D. (2015). Human-level
+  control through deep reinforcement learning. *Nature*, 518(7540), 529–533.
+  https://doi.org/10.1038/nature14236
+- QR-DQN : Dabney, W., Rowland, M., Bellemare, M. G. et Munos, R. (2018). Distributional
+  Reinforcement Learning with Quantile Regression. *AAAI-18*, 32(1), 2892–2901.
+  https://doi.org/10.1609/aaai.v32i1.11791 (arXiv:1710.10044)
+- PPO : Schulman, J., Wolski, F., Dhariwal, P., Radford, A. et Klimov, O. (2017). Proximal Policy
+  Optimization Algorithms. arXiv:1707.06347. https://arxiv.org/abs/1707.06347
+- SAC : Haarnoja, T., Zhou, A., Abbeel, P. et Levine, S. (2018). Soft Actor-Critic: Off-Policy
+  Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor. *ICML 2018*, PMLR 80,
+  1861–1870. https://proceedings.mlr.press/v80/haarnoja18b.html
+- SAC, réglage automatique de l'entropie (utilisé ici par SAC et TQC, `ent_coef="auto"`) :
+  Haarnoja, T., Zhou, A., Hartikainen, K., Tucker, G., Ha, S., Tan, J., Kumar, V., Zhu, H.,
+  Gupta, A., Abbeel, P. et Levine, S. (2018). Soft Actor-Critic Algorithms and Applications.
+  arXiv:1812.05905. https://arxiv.org/abs/1812.05905
+- TD3 : Fujimoto, S., van Hoof, H. et Meger, D. (2018). Addressing Function Approximation Error in
+  Actor-Critic Methods. *ICML 2018*, PMLR 80, 1587–1596.
+  https://proceedings.mlr.press/v80/fujimoto18a.html
+- TQC : Kuznetsov, A., Shvechikov, P., Grishin, A. et Vetrov, D. (2020). Controlling Overestimation
+  Bias with Truncated Mixture of Continuous Distributional Quantile Critics. *ICML 2020*, PMLR 119,
+  5556–5566. https://proceedings.mlr.press/v119/kuznetsov20a.html
+
+Deep SARSA et Deep Monte-Carlo (`agents/deep_value.py`) sont les méthodes SARSA et Monte-Carlo du
+livre de Sutton et Barto, avec la table remplacée par un réseau : pas d'article d'origine propre.
+
+Bibliothèques et données
+
+- Gymnasium : documentation https://gymnasium.farama.org/ ; Towers, M., Kwiatkowski, A., Terry, J.,
+  Balis, J. U., De Cola, G., Deleu, T., Goulão, M., Kallinteris, A., Krimmel, M., KG, A.,
+  Perez-Vicente, R., Pierré, A., Schulhoff, S., Tai, J. J., Tan, H. et Younis, O. G. (2024).
+  Gymnasium: A Standard Interface for Reinforcement Learning Environments. arXiv:2407.17032.
+- Stable-Baselines3 : documentation https://stable-baselines3.readthedocs.io/ ; Raffin, A., Hill, A.,
+  Gleave, A., Kanervisto, A., Ernestus, M. et Dormann, N. (2021). Stable-Baselines3: Reliable
+  Reinforcement Learning Implementations. *Journal of Machine Learning Research*, 22(268), 1–8.
+  https://jmlr.org/papers/v22/20-1364.html
+- sb3-contrib (TQC, QR-DQN) : documentation https://sb3-contrib.readthedocs.io/
+- TUM racetrack-database : Institut de technique automobile (FTM), Université technique de Munich.
+  https://github.com/TUMFTM/racetrack-database, licence LGPL-3.0, consulté le 21/11/2026 (contact
+  indiqué : Alexander Heilmeier). Le dépôt ne demande pas de citer d'article.
+- NumPy https://numpy.org/doc/ ; Matplotlib https://matplotlib.org/stable/ ; PyTorch
+  https://pytorch.org/docs/

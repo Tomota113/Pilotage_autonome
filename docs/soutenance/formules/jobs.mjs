@@ -18,4 +18,5 @@ export default {
   qrdqn: { tex: String.raw`a^* = \arg\max_{a'} \frac{1}{N}\sum_{j=1}^{N} z_j(s',a') \qquad {\color{#F2C230} y_j = r + \gamma\, z^-_j(s',a^*)}`, px: 34, color: "#E9ECEF", label: "a* = argmax de la moyenne des quantiles z_j(s',a'), y_j = r + γ z−_j(s',a*)" },
   dsarsa: { tex: String.raw`\mathcal{L}(\theta) = \mathbb{E}\big[\,\ell\big({\color{#F2C230} r + \gamma\,Q_{\theta^-}(s',a')} - Q_\theta(s,a)\big)\big]`, px: 34, color: "#E9ECEF", label: "L(θ) = E[ ℓ( r + γ Q_θ−(s',a') − Q_θ(s,a) ) ]" },
   dmc: { tex: String.raw`\mathcal{L}(\theta) = \mathbb{E}\big[\,\ell\big({\color{#F2C230} G_t} - Q_\theta(s,a)\big)\big]`, px: 34, color: "#E9ECEF", label: "L(θ) = E[ ℓ( G_t − Q_θ(s,a) ) ]" },
+  egreedy: { tex: String.raw`\pi(a\mid s) = \begin{cases} 1-{\color{#F2C230}\varepsilon}+{\color{#F2C230}\varepsilon}/9 & \text{si } a = \arg\max_{a'} Q(s,a') \\ {\color{#F2C230}\varepsilon}/9 & \text{pour chacune des 8 autres actions} \end{cases}`, px: 34, color: "#E9ECEF", label: "π(a|s) = 1 − ε + ε/9 pour la meilleure action, ε/9 pour chacune des 8 autres" },
 };

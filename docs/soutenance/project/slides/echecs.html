@@ -1,0 +1,33 @@
+<section id="echecs" data-transition="fade">
+<div class="kerb"></div>
+<div class="head">
+<p class="eyebrow">Annexe · comment les agents échouent</p>
+<h2>Sur 744 essais d’agents, 495 finissent par une sortie de piste</h2>
+</div>
+<div style="display:flex; gap:64px;">
+<table class="dark-table rise" style="color:#E9ECEF; font-size:24px;">
+<tr style="background:#1E242B;"><th style="text-align:left; width:36%;">Condition</th><th style="text-align:right;">Essais</th><th style="text-align:right;">Tours</th><th style="text-align:right;">Sorties</th><th style="text-align:right;">Arrêts</th><th style="text-align:right;">Temps</th></tr>
+<tr><td>Pilote classique</td><td style="text-align:right;">24</td><td style="text-align:right;">24</td><td style="text-align:right;">0</td><td style="text-align:right;">0</td><td style="text-align:right;">0</td></tr>
+<tr><td>Trajectoire idéale</td><td style="text-align:right;">24</td><td style="text-align:right;">23</td><td style="text-align:right;">1</td><td style="text-align:right;">0</td><td style="text-align:right;">0</td></tr>
+<tr style="background:#3A1D1B;"><td>PPO μ variable</td><td style="text-align:right;">72</td><td style="text-align:right;">22</td><td style="text-align:right;">46</td><td style="text-align:right;">4</td><td style="text-align:right;">0</td></tr>
+<tr><td>PPO 2 × 64</td><td style="text-align:right;">72</td><td style="text-align:right;">15</td><td style="text-align:right;">52</td><td style="text-align:right;">3</td><td style="text-align:right;">2</td></tr>
+<tr><td>PPO 2 × 256</td><td style="text-align:right;">72</td><td style="text-align:right;">11</td><td style="text-align:right;">53</td><td style="text-align:right;">6</td><td style="text-align:right;">2</td></tr>
+<tr><td>TQC</td><td style="text-align:right;">72</td><td style="text-align:right;">11</td><td style="text-align:right;">55</td><td style="text-align:right;">6</td><td style="text-align:right;">0</td></tr>
+<tr><td>Deep Monte-Carlo</td><td style="text-align:right;">72</td><td style="text-align:right;">7</td><td style="text-align:right;">27</td><td style="text-align:right;">3</td><td style="text-align:right;">35</td></tr>
+</table>
+<table class="dark-table rise" style="--i:1; color:#E9ECEF; font-size:24px;">
+<tr style="background:#1E242B;"><th style="text-align:left; width:36%;">Condition</th><th style="text-align:right;">Essais</th><th style="text-align:right;">Tours</th><th style="text-align:right;">Sorties</th><th style="text-align:right;">Arrêts</th><th style="text-align:right;">Temps</th></tr>
+<tr><td>DQN</td><td style="text-align:right;">72</td><td style="text-align:right;">0</td><td style="text-align:right;">70</td><td style="text-align:right;">2</td><td style="text-align:right;">0</td></tr>
+<tr><td>Q-Learning</td><td style="text-align:right;">72</td><td style="text-align:right;">0</td><td style="text-align:right;">72</td><td style="text-align:right;">0</td><td style="text-align:right;">0</td></tr>
+<tr><td>SARSA</td><td style="text-align:right;">72</td><td style="text-align:right;">0</td><td style="text-align:right;">48</td><td style="text-align:right;">24</td><td style="text-align:right;">0</td></tr>
+<tr><td>Monte-Carlo</td><td style="text-align:right;">72</td><td style="text-align:right;">0</td><td style="text-align:right;">2</td><td style="text-align:right;">70</td><td style="text-align:right;">0</td></tr>
+<tr><td>QR-DQN</td><td style="text-align:right;">24</td><td style="text-align:right;">0</td><td style="text-align:right;">20</td><td style="text-align:right;">4</td><td style="text-align:right;">0</td></tr>
+<tr><td>SAC</td><td style="text-align:right;">24</td><td style="text-align:right;">0</td><td style="text-align:right;">24</td><td style="text-align:right;">0</td><td style="text-align:right;">0</td></tr>
+<tr><td>TD3</td><td style="text-align:right;">24</td><td style="text-align:right;">0</td><td style="text-align:right;">19</td><td style="text-align:right;">5</td><td style="text-align:right;">0</td></tr>
+<tr><td>Deep SARSA</td><td style="text-align:right;">24</td><td style="text-align:right;">0</td><td style="text-align:right;">7</td><td style="text-align:right;">17</td><td style="text-align:right;">0</td></tr>
+</table>
+</div>
+<p class="small soft rise" style="--i:2; width:1600px;">Sortie : la voiture quitte la piste. Arrêt : 100 pas sans progrès. Temps : 6 000 pas écoulés sans finir le tour. Un essai = un circuit F1 (8) × une adhérence (3) × une graine (3 graines : 72 essais ; 1 graine : 24).</p>
+<div class="footer"><span>Source : results/eval_f1_v2.csv (évaluation corrigée, départ sur la ligne)</span><span class="num"></span></div>
+<aside>Diapositive de réserve. Trois façons d’échouer. La plupart des agents sortent de piste, souvent en arrivant trop vite à un virage. Monte-Carlo tabulaire s’arrête presque toujours (70 essais sur 72) : la voiture reste immobile, l’épisode est coupé après 100 pas sans progrès ; Deep SARSA aussi (17 sur 24), SARSA dans un tiers des cas. Deep Monte-Carlo roule trop lentement : 35 essais coupés à 6 000 pas, soit 300 s, sans finir le tour. Les deux pilotes programmés ne ratent qu’un essai à eux deux. Les nombres sont recalculés le 01/12/2026 depuis results/eval_f1_v2.csv (colonne outcome : lap, off_track, stalled, timeout), runs rattachés aux conditions par tools/evaluate_all.find_runs ; 744 essais d’agents = 792 lignes moins 48 des pilotes programmés ; 495 sorties d’agents. Les totaux de tours concordent avec experiments/JOURNAL.md (« Correction : évaluation v2 refaite depuis la ligne de départ »).</aside>
+</section>

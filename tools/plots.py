@@ -9,7 +9,10 @@ Figures (PNG) :
   circuits de test à μ = 1,0, par condition, avec le pilote classique en référence ;
 - ``robustness_mu.png`` / ``robustness_lap_time.png`` : taux de tours et temps au tour (tours valides)
   sur les circuits de test selon le facteur μ ;
-- ``train_vs_test.png`` : taux de tours à μ = 1,0 sur les circuits d'entraînement et de test.
+- ``train_vs_test.png`` : taux de tours à μ = 1,0 sur les circuits d'entraînement et de test ;
+- ``learning_curves_selection.png`` (série v2 seulement) : courbes d'apprentissage de PPO μ variable,
+  PPO 2 × 64, PPO 2 × 256, TQC et Deep MC, moyenne ± écart-type entre graines, en 1920 × 1080 px
+  pour le diaporama.
 
 Seuls les runs retenus par ``tools/evaluate_all.find_runs`` (une condition de
 ``tools/make_configs.py``, le plus récent par graine) sont tracés. Chaque figure
@@ -169,6 +172,72 @@ def plot_learning(progress: pd.DataFrame, out: Path, written: list[Path]) -> Non
         _save(fig, out, name, written)
 
 
+# Figure de soutenance (série v2) : les cinq conditions principales, une par panneau
+SELECTION = (("ppo_f1_mualea", "PPO, μ variable (2 × 256)"), ("ppo_f1_net64", "PPO 2 × 64 (μ fixe)"),
+             ("ppo_f1", "PPO 2 × 256 (μ fixe)"), ("tqc_f1", "TQC (2 × 256)"),
+             ("deep_mc_f1", "Deep Monte-Carlo (2 × 256)"))
+
+
+def learning_stats(progress: pd.DataFrame, condition: str) -> pd.DataFrame:
+    """Per evaluation step: mean, standard deviation (ddof=1) and number of seeds of mean_reward."""
+    df = progress[progress["condition"] == condition]
+    return df.groupby("step")["mean_reward"].agg(["mean", "std", "count"]).sort_index()
+
+
+def plot_learning_selection(progress: pd.DataFrame, out: Path, written: list[Path]) -> None:
+    """Slide-ready learning curves (1920 × 1080 px, text >= 24 px): mean ± std across seeds."""
+    selection = [(c, label) for c, label in SELECTION if (progress["condition"] == c).any()]
+    if not selection:
+        return
+    # 100 points par pouce : 1 pt = 100/72 px, donc 18 pt = 25 px (minimum demandé : 24 px)
+    fig, axes = plt.subplots(2, 3, figsize=(19.2, 10.8), dpi=100, sharey=True)
+    fig.patch.set_facecolor("#fcfcfb")
+    fig.suptitle("Courbes d'apprentissage (série v2) : récompense d'évaluation pendant l'entraînement",
+                 x=0.01, y=0.985, ha="left", fontsize=26, color=INK)
+    for ax, (condition, label) in zip(axes.flat, selection):
+        _style_axes(ax)
+        ax.tick_params(labelsize=18)
+        stats = learning_stats(progress, condition)
+        color, _ = STYLE[condition]
+        x = stats.index / 1e6
+        several = stats["count"] >= 2
+        ax.fill_between(x[several], (stats["mean"] - stats["std"])[several], (stats["mean"] + stats["std"])[several],
+                        color=color, alpha=0.2, linewidth=0)
+        ax.plot(x, stats["mean"], color=color, linewidth=3)
+        if not several.all():  # pas évalués par une seule graine : pointillés, pas de bande
+            first_single = int(several.values.argmin())
+            ax.plot(x[first_single - 1:], stats["mean"].iloc[first_single - 1:], color="#fcfcfb", linewidth=3)
+            ax.plot(x[first_single - 1:], stats["mean"].iloc[first_single - 1:], color=color, linewidth=3,
+                    linestyle=(0, (2, 1.5)))
+            ax.annotate(f"1 graine après {x[first_single - 1]:g} M".replace(".", ","), (x[-1], stats["mean"].iloc[-1]),
+                        textcoords="offset points", xytext=(0, 14), ha="right", fontsize=18, color=MUTED)
+        n = int(stats["count"].max())
+        ax.set_title(f"{label} — {_seeds(n)}", loc="left", fontsize=21, color=INK)
+        start, end = stats["mean"].iloc[0], stats["mean"].iloc[-1]
+        ax.annotate(f"{start:.0f}", (x[0], start), textcoords="offset points", xytext=(-6, -26), ha="left",
+                    fontsize=18, color=INK)
+        ax.annotate(f"{end:.0f}", (x[-1], end), textcoords="offset points", xytext=(8, -8), ha="left",
+                    fontsize=18, color=INK, fontweight="bold")
+        ax.set_xlim(0, x[-1] * 1.12)
+        ax.set_xlabel("pas d'entraînement (millions)", fontsize=18, color=MUTED)
+    fig.supylabel("récompense moyenne par épisode", x=0.005, fontsize=18, color=MUTED)
+    legend_ax = axes.flat[-1]
+    legend_ax.axis("off")
+    legend_ax.text(0.02, 1.0,
+                   "Trait : moyenne des graines\nBande : ± 1 écart-type entre graines\n"
+                   "Pointillés : une seule graine\nNombres : valeur au début et à la fin\n\n"
+                   "Évaluation déterministe tous les\n100 000 pas, 5 épisodes, départ\nsur la ligne, "
+                   "circuits d'entraînement", va="top", fontsize=18, color=INK, linespacing=1.4,
+                   transform=legend_ax.transAxes)
+    fig.text(0.01, 0.012, "Source : runs/*/progress.csv (colonne mean_reward), runs retenus par "
+             "tools/evaluate_all.find_runs", fontsize=18, color=MUTED)
+    out.mkdir(parents=True, exist_ok=True)
+    fig.tight_layout(rect=(0, 0.04, 1, 0.95))
+    fig.savefig(out / "learning_curves_selection.png", facecolor=fig.get_facecolor())
+    plt.close(fig)
+    written.append(out / "learning_curves_selection.png")
+
+
 def _per_seed(df: pd.DataFrame, value: str) -> pd.DataFrame:
     """Mean of ``value`` per condition and seed, then mean and std across seeds."""
     per_seed = df.groupby(["condition", "seed"])[value].mean().reset_index()
@@ -286,6 +355,8 @@ def make_figures(runs_dir: Path, eval_csv: Path, out: Path, series: str = "v1") 
         print("aucun progress.csv de run réel : pas de courbe d'apprentissage")
     else:
         plot_learning(progress, out, written)
+        if series == "v2":
+            plot_learning_selection(progress, out, written)
     ev = load_eval(runs_dir, eval_csv, conditions, refs)
     if ev.empty:
         print(f"aucune ligne de {eval_csv} rattachée à un run réel : pas de figure d'évaluation")

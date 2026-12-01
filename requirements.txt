@@ -1,16 +1,22 @@
-numpy
-scipy
-gymnasium
-stable-baselines3
-sb3-contrib
+# Versions réellement installées dans le .venv du projet (relevé du 01/12/2026, `pip freeze`),
+# avec lesquelles les 220 tests passent.
+# Python 3.14.4 ; Node.js 24.18.0 pour l'application (app/package-lock.json fixe ses versions).
+numpy==2.5.5
+scipy==1.18.1
+gymnasium==1.4.0
+stable-baselines3==2.9.2
+sb3-contrib==2.9.2
 # torch en version CPU : installer d'abord avec
-#   pip install torch --index-url https://download.pytorch.org/whl/cpu
-torch
-pyyaml
-pandas
-matplotlib
-pytest
-fastapi
-uvicorn[standard]
-websockets
-httpx
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+pyyaml==6.0.3
+pandas==3.1.1
+matplotlib==3.11.2
+pytest==9.2.0
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+websockets==17.4
+httpx==0.28.1
+# Facultatif, seulement pour régénérer docs/guide/guide_web.html (tools/build_guide.py) ;
+# non installé dans le .venv au moment du relevé :
+# markdown

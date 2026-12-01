@@ -252,6 +252,33 @@ def test_stalled_car_is_truncated(make_env):
     assert k == DEFAULT_CONFIG["env"]["stall_steps"]
 
 
+def test_leaving_the_track_terminates_with_the_penalty(make_env):
+    # Sortie de piste : l'épisode se TERMINE (terminated), il n'est pas tronqué,
+    # et le dernier pas porte la pénalité de sortie
+    env = make_env(tracks=OVAL)
+    env.reset(seed=0)
+    env.car = CarState(x=env.car.x, y=env.car.y, psi=env.car.psi + 0.6, v=15.0)  # cap vers le bord
+    for _ in range(200):
+        _, r, terminated, truncated, info = env.step(np.array([0.0, 0.3, 0.0]))
+        if terminated or truncated:
+            break
+    assert terminated and not truncated
+    assert info["off_track"] and info["lap_time"] is None
+    assert r < -DEFAULT_CONFIG["reward"]["p_offtrack"] + 1.0
+
+
+def test_step_limit_truncates_without_terminating(make_env):
+    # Limite de pas atteinte en roulant normalement : TRONQUÉ (truncated), pas terminé
+    env = make_env(config(max_steps=30), OVAL)
+    env.reset(seed=0)
+    for k in range(1, 31):
+        _, _, terminated, truncated, info = env.step(follow_centreline(env))
+        assert not terminated
+        if truncated:
+            break
+    assert truncated and k == 30 and not info["off_track"]
+
+
 @pytest.mark.parametrize("action_space", ["continuous", "discrete9"])
 def test_random_episodes_always_end(make_env, action_space):
     env = make_env(config(action_space=action_space), load_tracks(["demo_oval", "gen_03"]))

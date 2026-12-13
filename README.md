@@ -1,3 +1,31 @@
+<div align="center">
+
+# 🏎️ F1-RL Lab — Deep Reinforcement Learning for Autonomous Formula 1 Driving
+
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20RL-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Algorithms](https://img.shields.io/badge/Algorithms-11%20RL%20%2B%202%20Baselines-0F766E?style=for-the-badge)](agents/)
+[![Circuits](https://img.shields.io/badge/F1%20Tracks-8%20Unseen%20TUM%20FTM-B45309?style=for-the-badge)](tracks/)
+
+**Systematic benchmark of 11 Reinforcement Learning algorithms against 2 classical controllers on a custom 2D F1 physics simulator, testing zero-shot generalization on 8 unseen real Formula 1 circuits under degrading tire grip.**
+
+</div>
+
+### Executive Summary (English)
+
+- **Scope:** Compares **11 RL algorithms** (`PPO`, `SAC`, `TD3`, `TQC`, `DQN`, `QR-DQN`, `Deep SARSA`, `Deep Monte-Carlo`, tabular `Q-Learning`, `SARSA`, `Monte-Carlo`) against **2 classical non-learning controllers** (Classical Driver & Ideal-Trajectory Driver).
+- **Zero-Shot Evaluation Protocol:** Trained on 17 real tracks and evaluated zero-shot across **8 unseen real F1 circuits** (Monza, Spa, Silverstone, Suzuka, Hungaroring, Barcelona, Red Bull Ring, Zandvoort — converted from TUM FTM `racetrack-database`) across 3 grip levels (`μ = 1.0`, `0.8`, `0.6`).
+- **Key Verified Findings (`results/eval_f1_v2.csv`, 72 episodes/condition):**
+  - **PPO (domain-randomized grip `μ`):** **22 / 72** completed laps on unseen F1 tracks (`13/24` at `μ=1.0`, `9/24` at `μ=0.8`).
+  - **PPO (2×64 network):** **15 / 72** completed laps (`10/24` at `μ=1.0`, `5/24` at `μ=0.8`).
+  - **TQC & PPO (2×256):** **11 / 72** each; **Deep Monte-Carlo:** **7 / 72**.
+  - Honest comparison against classical baselines (`24/24` and `23/24`): highlights the gap in zero-shot out-of-distribution generalization and low-grip (`μ=0.6`) transfer.
+- **Full-Stack Telemetry App:** Interactive **FastAPI + React** replay inspector displaying live track trajectories, throttle/steering telemetry, and per-frame neural activations / Q-values.
+
+*Full technical documentation, reproduction commands, experiment journal, and academic references follow below in French.*
+
+---
+
 # F1-RL Lab
 
 Projet de L3 Intelligence Artificielle : des agents d'apprentissage par
